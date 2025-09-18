@@ -1,0 +1,44 @@
+DROP TABLE IF EXISTS team_pokemons;
+DROP TABLE IF EXISTS teams;
+DROP TABLE IF EXISTS favorite_pokemons;
+DROP TABLE IF EXISTS users;
+
+CREATE TABLE users (
+    id TEXT PRIMARY KEY, -- UUID
+    name TEXT NOT NULL,
+    username TEXT UNIQUE NOT NULL,
+    password TEXT NOT NULL,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    deleted_at DATETIME
+);
+
+CREATE TABLE favorite_pokemons (
+    id TEXT PRIMARY KEY, -- UUID
+    user_id TEXT NOT NULL,
+    pokemon_name TEXT NOT NULL,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    deleted_at DATETIME,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+CREATE TABLE teams (
+    id TEXT PRIMARY KEY, -- UUID
+    user_id TEXT NOT NULL,
+    team_name TEXT NOT NULL,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    deleted_at DATETIME,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+CREATE TABLE team_pokemons (
+    id TEXT PRIMARY KEY, -- UUID
+    team_id TEXT NOT NULL,
+    pokemon_name TEXT NOT NULL,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    deleted_at DATETIME,
+    FOREIGN KEY (team_id) REFERENCES teams(id) ON DELETE CASCADE,
+);

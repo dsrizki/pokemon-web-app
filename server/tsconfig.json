@@ -1,0 +1,21 @@
+{
+    "compilerOptions": {
+        "rootDir": "src",
+        "outDir": "dist",
+        "module": "commonjs",
+        "esModuleInterop": true,
+        "target": "ES2023",
+        "moduleResolution": "node",
+        "resolveJsonModule": true,
+        "allowJs": true,
+        "sourceMap": true,
+        "noImplicitAny": false,
+        "strict": true,
+        "forceConsistentCasingInFileNames": true,
+        "skipLibCheck": true,
+        "typeRoots": ["src/@types", "node_modules/@types/"]
+    },
+    "lib": ["es2015", "es2023"],
+    "include": ["src/**/*.ts", "src/**/*.js"],
+    "exclude": ["node_modules", "build", "__tests__", "coverage"]
+}
